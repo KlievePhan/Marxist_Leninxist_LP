@@ -104,7 +104,13 @@ let currentQuestions = [];
 
 function pickRandomQuestions(count = 25) {
     const pool = shuffleArray(QUESTION_POOL.slice());
-    return pool.slice(0, Math.min(count, pool.length));
+    const selection = pool.slice(0, Math.min(count, pool.length));
+    // Return deep copies so we don't mutate the master pool, and shuffle options per question
+    return selection.map(q => {
+        const copy = JSON.parse(JSON.stringify(q));
+        copy.options = shuffleArray(copy.options.slice());
+        return copy;
+    });
 }
 
 function renderQuestions(qs) {

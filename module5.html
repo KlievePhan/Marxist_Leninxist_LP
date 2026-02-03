@@ -328,7 +328,7 @@
                             style="width: 28%"></div>
                     </div>
                     <div class="flex justify-between items-center">
-                        <span class="text-[10px] font-bold text-slate-400 uppercase">Ngày 2/7</span>
+                        <span id="stoic-day" class="text-[10px] font-bold text-slate-400 uppercase">Ngày 2/7</span>
                         <button onclick="updateChallenge('stoic')"
                             class="text-xs font-bold text-primary hover:underline">Đánh dấu hoàn thành hôm
                             nay</button>
@@ -634,10 +634,38 @@
         let progress = JSON.parse(localStorage.getItem('challenges') || '{}');
         if (type === 'stoic') {
             progress.stoic = (progress.stoic || 0) + 1;
-            if (progress.stoic > 7) progress.stoic = 0; // Reset sau 7 ngày
+            if (progress.stoic > 7) progress.stoic = 7; // Cap at 7 (hoàn thành)
             localStorage.setItem('challenges', JSON.stringify(progress));
             alert("Chúc mừng! Bạn đã hoàn thành bài thực hành Khắc kỷ hôm nay.");
-            // Cập nhật giao diện thanh progress...
+            updateStoicUI(progress.stoic);
+            if (progress.stoic === 7) {
+                alert('Bạn đã hoàn thành đủ 7 ngày Khắc kỷ! Có thể reset về 0 nếu muốn lặp lại.');
+            }
+        }
+    }
+
+    // Update Stoic progress bar and label
+    function updateStoicUI(count) {
+        const bar = document.getElementById('stoic-progress');
+        const daySpan = document.getElementById('stoic-day');
+        const day = Math.max(0, Math.min(count || 0, 7));
+        if (bar) bar.style.width = `${Math.round((day / 7) * 100)}%`;
+        if (daySpan) daySpan.textContent = `Ngày ${day}/7`;
+    }
+
+    // Initialize challenges UI and Wu-wei checkbox state
+    function initChallengesUI() {
+        const progress = JSON.parse(localStorage.getItem('challenges') || '{}');
+        const stoic = progress.stoic || 0;
+        updateStoicUI(stoic);
+
+        const wu = document.getElementById('wu-wei-check');
+        if (wu) {
+            wu.checked = JSON.parse(localStorage.getItem('wuWei') || 'false');
+            wu.addEventListener('change', (e) => {
+                localStorage.setItem('wuWei', JSON.stringify(e.target.checked));
+                if (e.target.checked) alert('Đã lưu: Bạn đã hoàn thành 1 ngày Vô vi.'); else alert('Đã hủy đánh dấu Vô vi.');
+            });
         }
     }
 
@@ -750,7 +778,7 @@
     }
 
     // Khởi tạo khi load trang
-    window.onload = () => { displayEntries(); displayReports(); };
+    window.onload = () => { displayEntries(); displayReports(); initChallengesUI(); };
 </script>
 
 </html>
