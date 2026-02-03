@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhiloMap - Module 5: Thực hành tư duy</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-module5.svg">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C75B39",
+                        "primary-dark": "#9b3f2a",
+                        "accent-yellow": "#fdebd0",
+                        "accent-yellow-dark": "#b45309",
+                        "background-light": "#fff7f2",
+                        "background-dark": "#1B1A17",
+                        "surface": "#fffaf7",
+                    },
+                    fontFamily: {
+                        "sans": ["Lexend", "sans-serif"],
+                        "serif": ["Lora", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'card': '0 10px 40px -10px rgba(0, 0, 0, 0.06)',
+                        'inner-light': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Navigation hover effects */
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(48, 140, 232, 0.08);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-800 font-sans min-h-screen flex flex-col overflow-x-hidden relative">
+    <!-- Background Decorations -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div
+            class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-200/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4">
+        </div>
+    </div>
+    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="px-4 md:px-10 py-3 max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-3 text-slate-900 group cursor-pointer">
+                    <div
+                        class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg border border-primary/20">
+                        <span class="material-symbols-outlined">spa</span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold leading-tight tracking-tight transition-colors group-hover:text-primary font-sans">
+                        PhilosoLife</h2>
+                </div>
+                <nav class="hidden lg:flex items-center gap-6 pl-4">
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="index.html">Trang chủ</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="index.html#overview">Modules</a>
+                    <a class="nav-link text-primary text-sm font-bold transition-colors relative pb-1 border-b-2 border-primary"
+                        href="module5.html">Thực hành</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="quiz.html">Ôn Tập</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-10 py-10">
+        <section class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+                    <span class="bg-primary/20 px-2 py-1 rounded text-xs">Module 5</span>
+                    <span>•</span>
+                    <span>Thực hành ứng dụng</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 leading-tight max-w-3xl">
+                    Thực hành tư duy triết học<br /><span class="text-slate-500 italic font-normal">cho đời sống cá
+                        nhân</span>
+                </h1>
+                <p class="text-slate-600 max-w-2xl">
+                    Đây là không gian làm việc của bạn. Hãy sử dụng các công cụ bên dưới để chuyển hóa lý thuyết thành
+                    hành động cụ thể hàng ngày.
+                </p>
+            </div>
+
+        </section>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+            <div
+                class="group bg-white p-6 rounded-2xl shadow-soft border border-gray-100 cursor-pointer hover:border-primary/50 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl">settings_accessibility</span>
+                </div>
+                <span class="text-primary font-bold text-lg mb-2 block">01</span>
+                <h4 class="font-bold text-slate-800 leading-snug mb-2">Vùng kiểm soát</h4>
+                <p
+                    class="text-xs text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    Sự việc này nằm trong hay ngoài tầm kiểm soát của tôi? Tập trung vào phản ứng của chính mình.
+                </p>
+            </div>
+
+            <div
+                class="group bg-white p-6 rounded-2xl shadow-soft border border-gray-100 cursor-pointer hover:border-primary/50 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl">schedule</span>
+                </div>
+                <span class="text-primary font-bold text-lg mb-2 block">02</span>
+                <h4 class="font-bold text-slate-800 leading-snug mb-2">Bây giờ và Ở đây</h4>
+                <p
+                    class="text-xs text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    Tôi có đang thực sự hiện diện trong từng hơi thở, hay tâm trí đang lang thang ở quá khứ/tương lai?
+                </p>
+            </div>
+
+            <div
+                class="group bg-white p-6 rounded-2xl shadow-soft border border-gray-100 cursor-pointer hover:border-primary/50 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl">auto_awesome</span>
+                </div>
+                <span class="text-primary font-bold text-lg mb-2 block">03</span>
+                <h4 class="font-bold text-slate-800 leading-snug mb-2">Tự tạo mục đích</h4>
+                <p
+                    class="text-xs text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    Đừng đi tìm ý nghĩa cuộc đời, hãy chủ động gán ý nghĩa cho những việc nhỏ nhất bạn làm hôm nay.
+                </p>
+            </div>
+
+            <div
+                class="group bg-white p-6 rounded-2xl shadow-soft border border-gray-100 cursor-pointer hover:border-primary/50 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl">diversity_1</span>
+                </div>
+                <span class="text-primary font-bold text-lg mb-2 block">04</span>
+                <h4 class="font-bold text-slate-800 leading-snug mb-2">Cái tôi vị tha</h4>
+                <p
+                    class="text-xs text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    Tôi có đang nhìn người khác như một công cụ, hay như một con người với trọn vẹn nỗi đau và ước mơ?
+                </p>
+            </div>
+
+            <div
+                class="group bg-white p-6 rounded-2xl shadow-soft border border-gray-100 cursor-pointer hover:border-primary/50 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl">Cyclone</span>
+                </div>
+                <span class="text-primary font-bold text-lg mb-2 block">05</span>
+                <h4 class="font-bold text-slate-800 leading-snug mb-2">Nghệ thuật buông</h4>
+                <p
+                    class="text-xs text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    Mọi thứ đều thay đổi. Tôi có đang bám víu vào điều gì đã cũ kỹ và không còn giá trị không?
+                </p>
+            </div>
+        </div>
+        <div class="md:col-span-7 flex flex-col">
+            <div class="flex items-center justify-between mb-6 mt-4">
+                <div class="flex items-center gap-2">
+                    <div class="p-2 bg-accent-yellow text-accent-yellow-dark rounded-lg">
+                        <span class="material-symbols-outlined">edit_note</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-slate-900">2. Nhật ký triết học</h3>
+                </div>
+                <div
+                    class="flex items-center gap-2 text-sm text-slate-500 bg-white px-3 py-1.5 rounded-full shadow-sm border border-gray-100">
+                    <span class="material-symbols-outlined text-orange-500 text-lg">local_fire_department</span>
+                    <span class="font-bold text-slate-700">5 ngày</span>
+                    <span class="hidden sm:inline">liên tục</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl shadow-card border border-gray-100 overflow-hidden flex flex-col h-full">
+                <!-- Top Action Area -->
+                <div class="p-6 sm:p-8 pb-0">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h4 class="text-2xl font-bold text-slate-900 mb-2">Phản tư hôm nay</h4>
+                            <p class="text-slate-500 text-sm sm:text-base italic">"Cuộc đời không được kiểm chứng là
+                                cuộc đời không đáng sống."</p>
+                        </div>
+                        <button id="add-entry-btn"
+                            class="bg-slate-900 hover:bg-primary text-white p-3 rounded-xl transition-all shadow-lg shadow-slate-200 group shrink-0 ml-4">
+                            <span
+                                class="material-symbols-outlined group-hover:rotate-12 transition-transform">add_comment</span>
+                        </button>
+                    </div>
+
+                    <!-- Prompt Card -->
+                    <div id="entry-list"
+                        class="bg-accent-yellow/10 border border-accent-yellow/20 rounded-2xl p-6 mb-6 relative group cursor-pointer hover:bg-accent-yellow/20 transition-colors">
+                        <div
+                            class="absolute top-4 right-4 text-accent-yellow-dark opacity-20 group-hover:opacity-100 transition-opacity">
+                            <span class="material-symbols-outlined text-4xl">light_mode</span>
+                        </div>
+                        <span class="text-xs font-bold uppercase text-accent-yellow-dark tracking-widest mb-2 block">Câu
+                            hỏi gợi ý</span>
+                        <h5 class="text-lg font-serif font-bold text-slate-800 mb-2 pr-8">Điều gì làm bạn mất bình
+                            tĩnh hôm nay?</h5>
+                        <p class="text-slate-600 text-sm">Hãy phân tích nó dưới góc nhìn: "Điều này có nằm trong tầm
+                            kiểm soát của mình không?"</p>
+                    </div>
+                </div>
+
+                <!-- Recent Entries Timeline (Mini) -->
+                <div class="bg-gray-50 flex-grow border-t border-gray-100 p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Gần đây</h5>
+                        <a href="#"
+                            class="text-xs font-bold text-primary hover:text-primary-dark hover:underline flex items-center gap-1">
+                            Xem tất cả <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Entry Item -->
+                        <div class="flex gap-4 group cursor-pointer">
+                            <div class="flex flex-col items-center w-12 shrink-0 pt-1">
+                                <span class="text-[10px] font-bold text-slate-400 mb-1">HÔM QUA</span>
+                                <div
+                                    class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-primary transition-colors ring-4 ring-white">
+                                </div>
+                                <div
+                                    class="w-0.5 flex-grow bg-slate-200 -my-1 group-hover:bg-blue-100 transition-colors">
+                                </div>
+                            </div>
+                            <div
+                                class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex-grow group-hover:shadow-md group-hover:border-blue-100 transition-all">
+                                <h6 class="font-bold text-slate-800 text-sm mb-1">Cơn giận với đồng nghiệp</h6>
+                                <p class="text-xs text-slate-500 line-clamp-2">Mình đã nhận ra rằng sự tức giận đó
+                                    đến từ mong cầu của mình...</p>
+                            </div>
+                        </div>
+                        <!-- Entry Item -->
+                        <div class="flex gap-4 group cursor-pointer">
+                            <div class="flex flex-col items-center w-12 shrink-0 pt-1">
+                                <span class="text-[10px] font-bold text-slate-400 mb-1">01/02</span>
+                                <div
+                                    class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-primary transition-colors ring-4 ring-white">
+                                </div>
+                                <div
+                                    class="w-0.5 flex-grow bg-slate-200 -my-1 group-hover:bg-blue-100 transition-colors">
+                                </div>
+                            </div>
+                            <div
+                                class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex-grow group-hover:shadow-md group-hover:border-blue-100 transition-all">
+                                <h6 class="font-bold text-slate-800 text-sm mb-1">Về sự vô thường</h6>
+                                <p class="text-xs text-slate-500 line-clamp-2">Hôm nay trời mưa và mình thấy chiếc
+                                    lá rơi...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="md:col-span-5 flex flex-col">
+            <div class="flex items-center gap-2 mb-6 mt-4">
+                <div class="p-2 bg-green-100 text-green-700 rounded-lg">
+                    <span class="material-symbols-outlined">fitness_center</span>
+                </div>
+                <h3 class="text-xl font-serif font-bold text-slate-900">3. Mini-Challenges</h3>
+            </div>
+            <div class="flex flex-col gap-4 h-full">
+                <div
+                    class="bg-white p-5 rounded-2xl shadow-soft border border-gray-100 card-hover flex flex-col gap-4 group">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="size-12 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined">shield</span>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-bold text-slate-800">7 ngày Khắc kỷ</h4>
+                                <span
+                                    class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Hard</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Chấp nhận nghịch cảnh và kiểm soát phản ứng.</p>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                        <div id="stoic-progress" class="bg-primary h-full transition-all duration-500"
+                            style="width: 28%"></div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Ngày 2/7</span>
+                        <button onclick="updateChallenge('stoic')"
+                            class="text-xs font-bold text-primary hover:underline">Đánh dấu hoàn thành hôm
+                            nay</button>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white p-5 rounded-2xl shadow-soft border border-gray-100 card-hover flex items-center gap-4 group">
+                    <div
+                        class="size-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined">water_drop</span>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-center mb-1">
+                            <h4 class="font-bold text-slate-800">1 ngày Vô vi</h4>
+                            <span
+                                class="bg-primary/10 text-primary-dark text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Medium</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Sống thuận tự nhiên, không cưỡng cầu.</p>
+                    </div>
+                    <input type="checkbox" id="wu-wei-check"
+                        class="size-6 rounded-lg border-gray-200 text-primary focus:ring-primary">
+                </div>
+            </div>
+        </div>
+        <div class="md:col-span-12 mt-4">
+            <div class="flex items-center gap-2 mb-6">
+                <div class="p-2 bg-purple-100 text-purple-700 rounded-lg">
+                    <span class="material-symbols-outlined">construction</span>
+                </div>
+                <h3 class="text-xl font-serif font-bold text-slate-900">4. Ứng dụng vào tình huống cụ thể</h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-card border border-gray-100 flex flex-col h-full hover:shadow-lg transition-shadow">
+                    <div class="mb-4">
+                        <span
+                            class="inline-block px-3 py-1 bg-red-50 text-red-600 text-xs font-bold rounded-full mb-3">Tình
+                            huống 1</span>
+                        <h4 class="text-xl font-bold text-slate-900 font-serif">Quyết định bỏ việc</h4>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">
+                        Phân tích nỗi sợ thất nghiệp và áp lực xã hội dưới lăng kính của Chủ nghĩa Khắc kỷ
+                        (Stoicism).
+                    </p>
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                        <h5 class="text-xs font-bold text-slate-500 uppercase mb-3">Quy trình phân tích:</h5>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">1</span>
+                                <span class="text-sm text-slate-700">Tách biệt sự kiện &amp; phán xét</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">2</span>
+                                <span class="text-sm text-slate-700">Xác định điều kiểm soát được</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">3</span>
+                                <span class="text-sm text-slate-700">Dự phòng tình huống xấu nhất</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 text-primary font-medium text-sm hover:underline">Xem phân tích
+                        chi tiết →</button>
+                </div>
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-card border border-gray-100 flex flex-col h-full hover:shadow-lg transition-shadow">
+                    <div class="mb-4">
+                        <span
+                            class="inline-block px-3 py-1 bg-orange-50 text-orange-600 text-xs font-bold rounded-full mb-3">Tình
+                            huống 2</span>
+                        <h4 class="text-xl font-bold text-slate-900 font-serif">Mối quan hệ Toxic</h4>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">
+                        Sử dụng Đạo đức học của Aristoteles để đánh giá sự cân bằng và đức hạnh trong mối quan hệ.
+                    </p>
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                        <h5 class="text-xs font-bold text-slate-500 uppercase mb-3">Quy trình phân tích:</h5>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">1</span>
+                                <span class="text-sm text-slate-700">Định nghĩa "Hạnh phúc" chung</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">2</span>
+                                <span class="text-sm text-slate-700">Phân tích tính cách (Đức hạnh)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">3</span>
+                                <span class="text-sm text-slate-700">Quyết định dựa trên Trung đạo</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 text-primary font-medium text-sm hover:underline">Xem phân tích
+                        chi tiết →</button>
+                </div>
+                <div
+                    class="bg-white rounded-2xl p-6 shadow-card border border-gray-100 flex flex-col h-full hover:shadow-lg transition-shadow">
+                    <div class="mb-4">
+                        <span
+                            class="inline-block px-3 py-1 bg-primary/10 text-primary-dark text-xs font-bold rounded-full mb-3">Tình
+                            huống 3</span>
+                        <h4 class="text-xl font-bold text-slate-900 font-serif">Mất phương hướng</h4>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">
+                        Ứng dụng triết học Hiện sinh (Existentialism) để tự tạo ra ý nghĩa cho cuộc đời mình.
+                    </p>
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                        <h5 class="text-xs font-bold text-slate-500 uppercase mb-3">Quy trình phân tích:</h5>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">1</span>
+                                <span class="text-sm text-slate-700">Chấp nhận sự vô nghĩa (Absurd)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">2</span>
+                                <span class="text-sm text-slate-700">Nhận diện sự tự do tuyệt đối</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="size-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs font-bold text-slate-400">3</span>
+                                <span class="text-sm text-slate-700">Cam kết hành động (Dấn thân)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 py-2 text-primary font-medium text-sm hover:underline">Xem phân tích
+                        chi tiết →</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-10 flex flex-col items-center justify-center text-center">
+            <p class="text-slate-500 text-sm mb-6 max-w-lg">
+                "Triết học không phải là một lý thuyết, mà là một hoạt động." <br /> — Ludwig Wittgenstein
+            </p>
+            <div class="flex gap-4">
+                <a class="text-slate-400 hover:text-slate-600 text-sm font-medium" href="#">Điều khoản sử dụng</a>
+                <span class="text-slate-300">•</span>
+                <a class="text-slate-400 hover:text-slate-600 text-sm font-medium" href="#">Chính sách riêng tư</a>
+                <span class="text-slate-300">•</span>
+                <a class="text-slate-400 hover:text-slate-600 text-sm font-medium" href="#">Hỗ trợ</a>
+            </div>
+        </div>
+    </footer>
+    <div id="report-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in duration-300">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-serif font-bold text-slate-900">Viết Bài Thu Hoạch</h3>
+                <button onclick="closeReportModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Tiêu đề</label>
+                    <input id="report-title" type="text" placeholder="Ví dụ: Bài thu hoạch — Triết học ứng dụng"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Tóm tắt
+                        ngắn</label>
+                    <textarea id="report-summary" rows="3" placeholder="Viết tóm tắt những gì bạn rút ra..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Ba hành động cụ
+                        thể (3 ngày)</label>
+                    <input id="report-action-1" type="text" placeholder="Hành động 1"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 mb-2">
+                    <input id="report-action-2" type="text" placeholder="Hành động 2"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 mb-2">
+                    <input id="report-action-3" type="text" placeholder="Hành động 3"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200">
+                </div>
+            </div>
+            <div class="p-6 bg-gray-50 flex gap-3">
+                <button onclick="closeReportModal()"
+                    class="flex-1 py-3 text-slate-600 font-medium hover:bg-gray-100 rounded-xl transition-colors">Hủy</button>
+                <button onclick="saveReport()"
+                    class="flex-1 py-3 bg-slate-900 text-white font-medium hover:bg-primary rounded-xl transition-all shadow-lg shadow-slate-200">Lưu
+                    lại</button>
+            </div>
+        </div>
+    </div>
+    <div id="diary-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in duration-300">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-serif font-bold text-slate-900">Viết Nhật ký Phản tư</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Chủ đề hôm
+                        nay</label>
+                    <input id="modal-title" type="text" placeholder="Ví dụ: Cơn giận, Sự vô thường..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Nội dung phản
+                        tư</label>
+                    <textarea id="modal-content" rows="4" placeholder="Hãy phân tích theo góc nhìn triết học..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"></textarea>
+                </div>
+            </div>
+            <div class="p-6 bg-gray-50 flex gap-3">
+                <button onclick="closeModal()"
+                    class="flex-1 py-3 text-slate-600 font-medium hover:bg-gray-100 rounded-xl transition-colors">Hủy</button>
+                <button onclick="saveEntry()"
+                    class="flex-1 py-3 bg-slate-900 text-white font-medium hover:bg-primary rounded-xl transition-all shadow-lg shadow-slate-200">Lưu
+                    lại</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    const modal = document.getElementById('diary-modal');
+    const entryList = document.getElementById('entry-list');
+    const addBtn = document.getElementById('add-entry-btn');
+
+    // Mở Modal
+    addBtn.onclick = () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    };
+
+    // Đóng Modal
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.getElementById('modal-title').value = '';
+        document.getElementById('modal-content').value = '';
+    }
+
+    // Lưu vào LocalStorage
+    function saveEntry() {
+        const title = document.getElementById('modal-title').value;
+        const content = document.getElementById('modal-content').value;
+
+        if (!title || !content) {
+            alert("Vui lòng điền đủ tiêu đề và nội dung!");
+            return;
+        }
+
+        const entries = JSON.parse(localStorage.getItem('philoEntries') || '[]');
+        const newEntry = {
+            title,
+            content,
+            timestamp: new Date().getTime()
+        };
+
+        entries.unshift(newEntry);
+        localStorage.setItem('philoEntries', JSON.stringify(entries.slice(0, 5))); // Lưu 5 mục gần nhất
+
+        displayEntries();
+        closeModal();
+    }
+
+    // Hiển thị danh sách
+    function displayEntries() {
+        const entries = JSON.parse(localStorage.getItem('philoEntries') || '[]');
+        entryList.innerHTML = '';
+
+        if (entries.length === 0) {
+            entryList.innerHTML = '<p class="text-sm text-slate-400 italic text-center py-4">Chưa có ghi chép nào. Hãy bắt đầu phản tư!</p>';
+            return;
+        }
+
+        entries.forEach(entry => {
+            const date = new Date(entry.timestamp);
+            const dateStr = `${date.getDate()}/${date.getMonth() + 1}`;
+
+            entryList.innerHTML += `
+                <div class="flex gap-4 group cursor-pointer animate-in slide-in-from-bottom-2 duration-500">
+                    <div class="flex flex-col items-center w-12 shrink-0 pt-1">
+                        <span class="text-[10px] font-bold text-slate-400 mb-1">${dateStr}</span>
+                        <div class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-primary transition-colors ring-4 ring-white"></div>
+                        <div class="w-0.5 flex-grow bg-slate-200 group-hover:bg-blue-100 transition-colors"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex-grow group-hover:shadow-md group-hover:border-primary/20 transition-all">
+                        <h6 class="font-bold text-slate-800 text-sm mb-1">${entry.title}</h6>
+                        <p class="text-xs text-slate-500 line-clamp-2">${entry.content}</p>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    function updateChallenge(type) {
+        let progress = JSON.parse(localStorage.getItem('challenges') || '{}');
+        if (type === 'stoic') {
+            progress.stoic = (progress.stoic || 0) + 1;
+            if (progress.stoic > 7) progress.stoic = 0; // Reset sau 7 ngày
+            localStorage.setItem('challenges', JSON.stringify(progress));
+            alert("Chúc mừng! Bạn đã hoàn thành bài thực hành Khắc kỷ hôm nay.");
+            // Cập nhật giao diện thanh progress...
+        }
+    }
+
+    // Controls for Bài thu hoạch
+    const reportModal = document.getElementById('report-modal');
+    const reportsList = document.getElementById('reports-list');
+    const writeReportBtn = document.getElementById('write-report-btn');
+    const openReportsBtn = document.getElementById('open-reports');
+
+    if (writeReportBtn) {
+        writeReportBtn.onclick = () => {
+            reportModal.classList.remove('hidden');
+            reportModal.classList.add('flex');
+        };
+    }
+
+    function closeReportModal() {
+        reportModal.classList.add('hidden');
+        reportModal.classList.remove('flex');
+        document.getElementById('report-title').value = '';
+        document.getElementById('report-summary').value = '';
+        document.getElementById('report-action-1').value = '';
+        document.getElementById('report-action-2').value = '';
+        document.getElementById('report-action-3').value = '';
+    }
+
+    function saveReport() {
+        const title = document.getElementById('report-title').value;
+        const summary = document.getElementById('report-summary').value;
+        const actions = [
+            document.getElementById('report-action-1').value,
+            document.getElementById('report-action-2').value,
+            document.getElementById('report-action-3').value
+        ].filter(Boolean);
+
+        if (!title || !summary) {
+            alert('Vui lòng điền tiêu đề và tóm tắt!');
+            return;
+        }
+
+        const editIndex = document.getElementById('report-edit-index').value;
+        const reports = JSON.parse(localStorage.getItem('philoReports') || '[]');
+
+        if (editIndex !== '') {
+            // Cập nhật bài thu hoạch hiện có
+            reports[parseInt(editIndex, 10)] = { title, summary, actions, timestamp: new Date().getTime() };
+            localStorage.setItem('philoReports', JSON.stringify(reports.slice(0, 5)));
+            displayReports();
+            closeReportModal();
+            alert('Bài thu hoạch đã được cập nhật.');
+            return;
+        }
+
+        const newReport = { title, summary, actions, timestamp: new Date().getTime() };
+        reports.unshift(newReport);
+        localStorage.setItem('philoReports', JSON.stringify(reports.slice(0, 5)));
+        displayReports();
+        closeReportModal();
+        alert('Bài thu hoạch đã được lưu. Cảm ơn bạn!');
+    }
+
+    function editReport(index) {
+        const reports = JSON.parse(localStorage.getItem('philoReports') || '[]');
+        const r = reports[index];
+        if (!r) return;
+        document.getElementById('report-title').value = r.title;
+        document.getElementById('report-summary').value = r.summary;
+        document.getElementById('report-action-1').value = r.actions[0] || '';
+        document.getElementById('report-action-2').value = r.actions[1] || '';
+        document.getElementById('report-action-3').value = r.actions[2] || '';
+        document.getElementById('report-edit-index').value = index;
+        reportModal.classList.remove('hidden');
+        reportModal.classList.add('flex');
+    }
+
+    function deleteReport(index) {
+        if (!confirm('Bạn có chắc muốn xóa bài thu hoạch này?')) return;
+        const reports = JSON.parse(localStorage.getItem('philoReports') || '[]');
+        reports.splice(index, 1);
+        localStorage.setItem('philoReports', JSON.stringify(reports.slice(0, 5)));
+        displayReports();
+    }
+
+    function displayReports() {
+        const reports = JSON.parse(localStorage.getItem('philoReports') || '[]');
+        if (!reportsList) return;
+        if (reports.length === 0) {
+            reportsList.innerHTML = '<p class="text-sm text-slate-400 italic text-center py-4">Chưa có bài thu hoạch nào.</p>';
+            return;
+        }
+        reportsList.innerHTML = reports.map((r, i) => {
+            const date = new Date(r.timestamp);
+            const dateStr = `${date.getDate()}/${date.getMonth() + 1}`;
+            const actionsHtml = r.actions.map(a => `<li class="text-xs text-slate-600">• ${a}</li>`).join('');
+            return `
+            <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm mb-3">
+                <div class="flex items-center justify-between mb-2">
+                    <h6 class="font-bold text-slate-800 text-sm">${r.title}</h6>
+                    <span class="text-[10px] text-slate-400">${dateStr}</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-2">${r.summary}</p>
+                <ul class="pl-4 mb-3">${actionsHtml}</ul>
+                <div class="flex gap-3">
+                    <button onclick="editReport(${i})" class="text-xs font-medium text-primary hover:underline">Sửa</button>
+                    <button onclick="deleteReport(${i})" class="text-xs text-slate-500">Xóa</button>
+                </div>
+            </div>
+        `;
+        }).join('');
+    }
+
+    // Khởi tạo khi load trang
+    window.onload = () => { displayEntries(); displayReports(); };
+</script>
+
+</html>

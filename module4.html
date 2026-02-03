@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhiloMap - Module 4: Triết gia &amp; Cuộc sống</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-module4.svg">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C75B39",
+                        "primary-dark": "#9b3f2a",
+                        "accent-green": "#34d399",
+                        "accent-green-dark": "#059669",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#111921",
+                        "surface": "#ffffff",
+                    },
+                    fontFamily: {
+                        "sans": ["Lexend", "sans-serif"],
+                        "serif": ["Lora", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'card': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+                        'glow': '0 0 20px rgba(48, 140, 232, 0.15)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .timeline-line {
+            background: linear-gradient(90deg, transparent 0%, #e2e8f0 10%, #e2e8f0 90%, transparent 100%);
+        }
+
+        /* Navigation hover effects */
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(48, 140, 232, 0.08);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-800 font-sans min-h-screen flex flex-col overflow-x-hidden">
+    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="px-4 md:px-10 py-3 max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-3 text-slate-900 group cursor-pointer">
+                    <div
+                        class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg border border-primary/20">
+                        <span class="material-symbols-outlined">spa</span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold leading-tight tracking-tight transition-colors group-hover:text-primary font-sans">
+                        PhilosoLife</h2>
+                </div>
+                <nav class="hidden lg:flex items-center gap-6 pl-4">
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="index.html">Trang chủ</a>
+                    <a class="nav-link text-primary text-sm font-bold transition-colors relative pb-1 border-b-2 border-primary"
+                        href="index.html#overview">Modules</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="module5.html">Thực hành</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="#">Ôn Tập</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span
+                            class="material-symbols-outlined text-gray-400 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+                    </div>
+                    <input
+                        class="block w-64 md:w-72 pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-full text-sm text-slate-700 placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm hover:shadow-md hover:border-primary/30"
+                        placeholder="Tìm kiếm khái niệm..." type="text" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full">
+        <section class="max-w-7xl mx-auto px-4 md:px-10 py-12 pb-6">
+            <div class="flex flex-col gap-6 text-center items-center mb-16">
+                <div class="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+                    <a href="index.html" class="hover:text-primary-dark transition-colors">Trang chủ</a>
+                    <span class="text-slate-300">/</span>
+                    <a href="index.html#overview" class="hover:text-primary-dark transition-colors">Tổng quan</a>
+                    <span class="text-slate-300">/</span>
+                    <span class="bg-primary/20 px-2 py-1 rounded text-xs">Module 4</span>
+                    <span>•</span>
+                    <span>Tiểu sử &amp; Tư tưởng</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 leading-tight max-w-4xl">
+                    Triết gia &amp; Những bài học <br class="hidden md:block" /> <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-green">để
+                        sống</span>
+                </h1>
+                <p class="text-lg text-slate-600 font-serif italic max-w-2xl">
+                    Hành trình ngược dòng thời gian để gặp gỡ những bộ óc vĩ đại, thấu hiểu những hy sinh thầm lặng và
+                    đúc kết bài học cho chính mình.
+                </p>
+            </div>
+            <div class="relative w-full max-w-4xl mx-auto mb-12">
+                <div class="absolute top-[40px] left-0 w-full h-px bg-slate-200 z-0 hidden md:block"></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
+                    <a class="group flex flex-col items-center gap-4 cursor-pointer" href="#marx">
+                        <div
+                            class="size-20 rounded-full bg-white shadow-sm ring-1 ring-slate-200 group-hover:ring-4 group-hover:ring-primary/10 group-hover:shadow-md transition-all duration-300 relative overflow-hidden z-10">
+                            <div
+                                class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-4xl">history_edu</span>
+                            </div>
+                        </div>
+                        <div class="text-center transition-transform duration-300 group-hover:-translate-y-1">
+                            <h3 class="font-serif font-bold text-slate-900 group-hover:text-primary transition-colors">
+                                Karl Marx</h3>
+                            <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">1818 - 1883</span>
+                        </div>
+                    </a>
+                    <a class="group flex flex-col items-center gap-4 cursor-pointer" href="#engels">
+                        <div
+                            class="size-20 rounded-full bg-white shadow-sm ring-1 ring-slate-200 group-hover:ring-4 group-hover:ring-primary/10 group-hover:shadow-md transition-all duration-300 relative overflow-hidden z-10">
+                            <div
+                                class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-4xl">science</span>
+                            </div>
+                        </div>
+                        <div class="text-center transition-transform duration-300 group-hover:-translate-y-1">
+                            <h3 class="font-serif font-bold text-slate-900 group-hover:text-primary transition-colors">
+                                F. Engels</h3>
+                            <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">1820 - 1895</span>
+                        </div>
+                    </a>
+                    <a class="group flex flex-col items-center gap-4 cursor-pointer" href="#lenin">
+                        <div
+                            class="size-20 rounded-full bg-white shadow-sm ring-1 ring-slate-200 group-hover:ring-4 group-hover:ring-primary/10 group-hover:shadow-md transition-all duration-300 relative overflow-hidden z-10">
+                            <div
+                                class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-4xl">gavel</span>
+                            </div>
+                        </div>
+                        <div class="text-center transition-transform duration-300 group-hover:-translate-y-1">
+                            <h3 class="font-serif font-bold text-slate-900 group-hover:text-primary transition-colors">
+                                V.I. Lenin</h3>
+                            <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">1870 - 1924</span>
+                        </div>
+                    </a>
+                    <a class="group flex flex-col items-center gap-4 cursor-pointer" href="#hcm">
+                        <div
+                            class="size-20 rounded-full bg-white shadow-sm ring-1 ring-slate-200 group-hover:ring-4 group-hover:ring-primary/10 group-hover:shadow-md transition-all duration-300 relative overflow-hidden z-10">
+                            <div
+                                class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-4xl">flag</span>
+                            </div>
+                        </div>
+                        <div class="text-center transition-transform duration-300 group-hover:-translate-y-1">
+                            <h3 class="font-serif font-bold text-slate-900 group-hover:text-primary transition-colors">
+                                Hồ Chí Minh</h3>
+                            <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">1890 - 1969</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="w-full bg-white py-20 border-t border-slate-100 scroll-mt-20" id="marx">
+            <div class="max-w-7xl mx-auto px-4 md:px-10">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <div>
+                            <span class="text-primary font-bold text-xs uppercase tracking-widest mb-3 block">Triết gia
+                                thứ nhất</span>
+                            <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-4">Karl Marx</h2>
+                            <div class="pl-4 border-l-2 border-primary/30 my-4">
+                                <p class="text-slate-600 italic font-serif text-lg leading-relaxed">"Các nhà triết học
+                                    đã chỉ giải thích thế giới bằng nhiều cách khác nhau, vấn đề là cải tạo thế giới."
+                                </p>
+                            </div>
+                        </div>
+                        <div
+                            class="relative w-full aspect-video bg-slate-900 rounded-2xl shadow-lg overflow-hidden group cursor-pointer ring-1 ring-slate-900/5 mt-2">
+                            <iframe class="w-full h-full rounded-2xl" src="https://www.youtube.com/embed/hIUrKsVLm7s"
+                                title="Karl Marx — Tư tưởng và cuộc đời" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                            <div class="absolute bottom-4 left-4">
+                                <span
+                                    class="bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-bold text-white tracking-wide">VIDEO
+                                    15:30</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 flex flex-col gap-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-100">
+                                    <span class="material-symbols-outlined text-slate-400">history_edu</span>
+                                    Cuộc đời
+                                </h3>
+                                <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                                    Cuộc đời Marx là chuỗi ngày lưu vong liên tục qua nhiều quốc gia châu Âu vì tư tưởng
+                                    cách mạng. Ông sống phần lớn đời mình trong cảnh nghèo khó cùng cực tại London,
+                                    nhiều lần không đủ tiền mua giấy viết hay thuốc men cho con. Chính trong hoàn cảnh
+                                    khốn cùng đó, bộ "Tư bản" vĩ đại đã ra đời nhờ sự giúp đỡ vô tư của người bạn tri kỷ
+                                    Engels.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-100">
+                                    <span class="material-symbols-outlined text-slate-400">psychology</span>
+                                    Tư tưởng
+                                </h3>
+                                <div class="flex flex-col gap-3">
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Chủ nghĩa duy vật lịch sử</h4>
+                                        <p class="text-xs text-slate-500">Lịch sử xã hội loài người là lịch sử của các
+                                            phương thức sản xuất và đấu tranh giai cấp.</p>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Sự tha hóa</h4>
+                                        <p class="text-xs text-slate-500">Trong lao động tư bản, con người bị tách rời
+                                            khỏi sản phẩm mình làm ra.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-primary/10 rounded-xl border border-primary/20 p-6 md:p-8 mt-auto">
+                            <h3 class="text-lg font-bold text-primary-dark mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined">spa</span>
+                                Bài học hành động
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700">Tìm kiếm ý nghĩa trong công việc (chống lại sự tha
+                                        hóa).</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700">Nhận thức vị trí của bản thân trong cấu trúc xã
+                                        hội để thay đổi nó.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+            class="w-full bg-background-light py-20 border-t border-slate-200 scroll-mt-20 relative overflow-hidden"
+            id="engels">
+            <div class="max-w-7xl mx-auto px-4 md:px-10 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+                    <div class="lg:col-span-7 flex flex-col gap-8 order-2 lg:order-1">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-200">
+                                    <span class="material-symbols-outlined text-slate-400">history_edu</span>
+                                    Cuộc đời nghịch lý
+                                </h3>
+                                <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                                    Sinh ra trong một gia đình tư sản giàu có sở hữu nhiều nhà máy, nhưng Engels lại
+                                    dành cả cuộc đời và tài sản để đấu tranh cho giai cấp vô sản. Ông chấp nhận làm công
+                                    việc kinh doanh "đáng ghét" để có tiền bảo trợ cho Marx hoàn thành bộ Tư bản. Ông là
+                                    minh chứng cho sự hy sinh cái tôi vĩ đại vì lý tưởng chung.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-200">
+                                    <span class="material-symbols-outlined text-slate-400">psychology</span>
+                                    Tư tưởng cốt lõi
+                                </h3>
+                                <div class="flex flex-col gap-3">
+                                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Nguồn gốc gia đình &amp; tư
+                                            hữu</h4>
+                                        <p class="text-xs text-slate-500">Phân tích khoa học về sự hình thành của chế độ
+                                            tư hữu và nhà nước.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Phép biện chứng tự nhiên</h4>
+                                        <p class="text-xs text-slate-500">Áp dụng quy luật biện chứng vào sự phát triển
+                                            của khoa học tự nhiên.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">CNXH Khoa học</h4>
+                                        <p class="text-xs text-slate-500">Chuyển biến chủ nghĩa xã hội từ không tưởng
+                                            thành khoa học thực tiễn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-primary/10 rounded-xl border border-primary/20 p-6 md:p-8 mt-auto">
+                            <h3 class="text-lg font-bold text-primary-dark mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined">spa</span>
+                                Bài học hành động
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700"><strong>Hy sinh vì nghĩa lớn:</strong> Đôi khi lùi
+                                        lại phía sau để đồng đội tỏa sáng là sự cống hiến lớn nhất.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700"><strong>Tư duy hệ thống:</strong> Nhìn nhận mọi sự
+                                        vật trong mối liên hệ biện chứng.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col gap-6 order-1 lg:order-2">
+                        <div>
+                            <span class="text-primary font-bold text-xs uppercase tracking-widest mb-3 block">Triết gia
+                                thứ hai</span>
+                            <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-4">Friedrich Engels
+                            </h2>
+                            <div class="pl-4 border-l-2 border-primary/30 my-4">
+                                <p class="text-slate-600 italic font-serif text-lg leading-relaxed">"Tự do là sự nhận
+                                    thức được cái tất yếu."</p>
+                            </div>
+                        </div>
+                        <div
+                            class="relative w-full aspect-[4/3] bg-slate-800 rounded-2xl shadow-lg overflow-hidden group cursor-pointer ring-1 ring-slate-900/5 mt-2">
+                            <iframe class="w-full h-full rounded-2xl" src="https://www.youtube.com/embed/3urj34p7gmM"
+                                title="F. Engels — Đời và tư tưởng" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                            <div class="absolute bottom-4 left-4">
+                                <span
+                                    class="bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-bold text-white tracking-wide">VIDEO
+                                    12:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="w-full bg-white py-20 border-t border-slate-200 scroll-mt-20" id="lenin">
+            <div class="max-w-7xl mx-auto px-4 md:px-10">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <div>
+                            <span class="text-primary font-bold text-xs uppercase tracking-widest mb-3 block">Triết gia
+                                thứ ba</span>
+                            <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-4">Vladimir Lenin
+                            </h2>
+                            <div class="pl-4 border-l-2 border-primary/30 my-4">
+                                <p class="text-slate-600 italic font-serif text-lg leading-relaxed">"Học, học nữa, học
+                                    mãi."</p>
+                            </div>
+                        </div>
+                        <div
+                            class="relative w-full aspect-video bg-slate-900 rounded-2xl shadow-lg overflow-hidden group cursor-pointer ring-1 ring-slate-900/5 mt-2">
+                            <iframe class="w-full h-full rounded-2xl" src="https://www.youtube.com/embed/qe6EZSHh-_0"
+                                title="V.I. Lenin — Lý luận và hành động" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                            <div class="absolute bottom-4 left-4">
+                                <span
+                                    class="bg-black/60 backdrop-blur px-2 py-1 rounded text-xs font-bold text-white tracking-wide">VIDEO
+                                    18:20</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 flex flex-col gap-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-100">
+                                    <span class="material-symbols-outlined text-slate-400">history_edu</span>
+                                    Từ lý thuyết đến thực tiễn
+                                </h3>
+                                <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                                    Lenin không chỉ là nhà lý luận kiệt xuất mà còn là nhà tổ chức thiên tài. Ông đã
+                                    hiện thực hóa lý thuyết của Marx bằng Cách mạng Tháng Mười Nga, thành lập nhà nước
+                                    công nông đầu tiên trên thế giới. Cuộc đời ông là minh chứng cho việc biến tư tưởng
+                                    thành sức mạnh vật chất cải tạo thế giới.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-100">
+                                    <span class="material-symbols-outlined text-slate-400">psychology</span>
+                                    Tư tưởng cốt lõi
+                                </h3>
+                                <div class="flex flex-col gap-3">
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Đảng tiền phong</h4>
+                                        <p class="text-xs text-slate-500">Xây dựng đảng kiểu mới với kỷ luật sắt để lãnh
+                                            đạo quần chúng.</p>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Đế quốc chủ nghĩa</h4>
+                                        <p class="text-xs text-slate-500">Phát hiện giai đoạn tột cùng của chủ nghĩa tư
+                                            bản là chủ nghĩa đế quốc.</p>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Cách mạng ở nước lạc hậu</h4>
+                                        <p class="text-xs text-slate-500">Khả năng thắng lợi của CMVS ở mắt xích yếu
+                                            nhất của sợi dây chuyền đế quốc.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-primary/10 rounded-xl border border-primary/20 p-6 md:p-8 mt-auto">
+                            <h3 class="text-lg font-bold text-primary-dark mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined">spa</span>
+                                Bài học hành động
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700"><strong>Tính tổ chức:</strong> Kỷ luật và tổ chức
+                                        chặt chẽ là chìa khóa của thành công.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700"><strong>Không ngừng học hỏi:</strong> Tri thức là
+                                        vũ khí sắc bén nhất của người cách mạng.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+            class="w-full bg-background-light py-20 border-t border-slate-200 scroll-mt-20 relative overflow-hidden"
+            id="hcm">
+            <div class="max-w-7xl mx-auto px-4 md:px-10 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+                    <div class="lg:col-span-7 flex flex-col gap-8 order-2 lg:order-1">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-200">
+                                    <span class="material-symbols-outlined text-slate-400">hiking</span>
+                                    Cuộc đời
+                                </h3>
+                                <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                                    Từ một người thanh niên yêu nước ra đi với hai bàn tay trắng, Người đã bôn ba qua 3
+                                    đại dương, 4 châu lục và gần 30 quốc gia. Làm đủ mọi nghề từ phụ bếp, cào tuyết đến
+                                    thợ ảnh để sống và hoạt động. Một cuộc đời hy sinh trọn vẹn hạnh phúc riêng tư cho
+                                    mục tiêu độc lập của dân tộc.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <h3
+                                    class="text-xl font-bold font-serif text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-200">
+                                    <span class="material-symbols-outlined text-slate-400">lightbulb</span>
+                                    Tư tưởng
+                                </h3>
+                                <div class="flex flex-col gap-3">
+                                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Độc lập gắn liền CNXH</h4>
+                                        <p class="text-xs text-slate-500">Giải phóng dân tộc là tiền đề, giải phóng giai
+                                            cấp và xã hội là mục tiêu cuối cùng.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
+                                        <h4 class="font-bold text-slate-900 text-sm mb-1">Đại đoàn kết</h4>
+                                        <p class="text-xs text-slate-500">"Đoàn kết, đoàn kết, đại đoàn kết. Thành công,
+                                            thành công, đại thành công."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-primary/10 rounded-xl border border-primary/20 p-6 md:p-8 mt-auto">
+                            <h3 class="text-lg font-bold text-primary-dark mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined">spa</span>
+                                Bài học hành động
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700"><strong>Tu dưỡng đạo đức:</strong> Thực hành Cần,
+                                        Kiệm, Liêm, Chính.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                                    <p class="text-sm text-slate-700"><strong>Ứng xử xã hội:</strong> Dĩ bất biến, ứng
+                                        vạn biến.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col gap-6 order-1 lg:order-2">
+                        <div>
+                            <span class="text-primary font-bold text-xs uppercase tracking-widest mb-3 block">Triết gia
+                                thứ tư</span>
+                            <h2 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-4">Hồ Chí Minh</h2>
+                            <div class="pl-4 border-l-2 border-primary/30 my-4">
+                                <p class="text-slate-600 italic font-serif text-lg leading-relaxed">"Không có gì quý hơn
+                                    độc lập, tự do."</p>
+                            </div>
+                        </div>
+                        <div
+                            class="relative w-full aspect-[3/4] md:aspect-auto md:h-[350px] bg-slate-900 rounded-2xl shadow-lg overflow-hidden group cursor-pointer ring-1 ring-slate-900/5 mt-2">
+                            <iframe class="w-full h-full rounded-2xl" src="https://www.youtube.com/embed/R2hUzIzWYZE"
+                                title="Hồ Chí Minh — Phim tài liệu" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <h4 class="text-white text-sm font-bold shadow-black drop-shadow-md mb-1">Phim tài liệu
+                                </h4>
+                                <p class="text-white/80 text-xs truncate">Hồ Chí Minh - Chân dung một con người</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-white py-16 border-t border-gray-200">
+            <div class="max-w-5xl mx-auto px-4 md:px-10 text-center">
+                <span class="text-slate-500 text-sm uppercase tracking-widest mb-4 block">Tổng kết Module</span>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900 mb-8">Bạn rút ra được bài học gì cho
+                    riêng mình?</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <button id="write-report-btn"
+                        class="px-8 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg shadow-lg shadow-primary/30 transition-all font-medium flex items-center gap-2">
+                        <span>Viết bài thu hoạch</span>
+                        <span class="material-symbols-outlined">edit_note</span>
+                    </button>
+                    <!-- nút 'Thảo luận' đã bị loại bỏ theo yêu cầu -->
+                    <a href="#reports-list" id="open-reports"
+                        class="px-8 py-3 bg-white border border-gray-200 hover:border-gray-300 text-slate-700 rounded-lg transition-all font-medium">Bài
+                        thu hoạch gần đây</a>
+                </div>
+                <div id="reports-list" class="max-w-3xl mx-auto mt-8"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Report modal for Module 4 -->
+    <div id="report-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in duration-300">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-serif font-bold text-slate-900">Viết Bài Thu Hoạch — Module 4</h3>
+                <button onclick="closeReportModal4()" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Tiêu đề</label>
+                    <input id="report4-title" type="text" placeholder="Ví dụ: Bài thu hoạch — Triết học ứng dụng"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Tóm tắt
+                        ngắn</label>
+                    <textarea id="report4-summary" rows="3" placeholder="Viết tóm tắt những gì bạn rút ra..."
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Ba hành động cụ
+                        thể (3 ngày)</label>
+                    <input id="report4-action-1" type="text" placeholder="Hành động 1"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 mb-2">
+                    <input id="report4-action-2" type="text" placeholder="Hành động 2"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 mb-2">
+                    <input id="report4-action-3" type="text" placeholder="Hành động 3"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200">
+                </div>
+            </div>
+            <div class="p-6 bg-gray-50 flex gap-3">
+                <button onclick="closeReportModal4()"
+                    class="flex-1 py-3 text-slate-600 font-medium hover:bg-gray-100 rounded-xl transition-colors">Hủy</button>
+                <button onclick="saveReport4()"
+                    class="flex-1 py-3 bg-slate-900 text-white font-medium hover:bg-primary rounded-xl transition-all shadow-lg shadow-slate-200">Lưu
+                    lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Module 4 - Bài thu hoạch
+        const reportModal4 = document.getElementById('report-modal');
+        const reportsList4 = document.getElementById('reports-list');
+        const writeReportBtn4 = document.getElementById('write-report-btn');
+        const openReportsBtn4 = document.getElementById('open-reports');
+
+        if (writeReportBtn4) {
+            writeReportBtn4.onclick = () => {
+                reportModal4.classList.remove('hidden');
+                reportModal4.classList.add('flex');
+            };
+        }
+
+        if (openReportsBtn4) {
+            openReportsBtn4.onclick = (e) => {
+                e.preventDefault();
+                document.getElementById('reports-list').scrollIntoView({ behavior: 'smooth' });
+            };
+        }
+
+        function closeReportModal4() {
+            reportModal4.classList.add('hidden');
+            reportModal4.classList.remove('flex');
+            document.getElementById('report4-title').value = '';
+            document.getElementById('report4-summary').value = '';
+            document.getElementById('report4-action-1').value = '';
+            document.getElementById('report4-action-2').value = '';
+            document.getElementById('report4-action-3').value = '';
+        }
+
+        function saveReport4() {
+            const title = document.getElementById('report4-title').value.trim();
+            const summary = document.getElementById('report4-summary').value.trim();
+            const actions = [
+                document.getElementById('report4-action-1').value.trim(),
+                document.getElementById('report4-action-2').value.trim(),
+                document.getElementById('report4-action-3').value.trim()
+            ].filter(Boolean);
+
+            if (!title || !summary) {
+                alert('Vui lòng điền tiêu đề và tóm tắt!');
+                return;
+            }
+
+            const key = 'philoReportsModule4';
+            const reports = JSON.parse(localStorage.getItem(key) || '[]');
+            const newReport = { title, summary, actions, timestamp: new Date().getTime() };
+            reports.unshift(newReport);
+            localStorage.setItem(key, JSON.stringify(reports.slice(0, 5)));
+            displayReports4();
+            closeReportModal4();
+            alert('Bài thu hoạch đã được lưu cho Module 4. Cảm ơn bạn!');
+        }
+
+        function displayReports4() {
+            const key = 'philoReportsModule4';
+            const reports = JSON.parse(localStorage.getItem(key) || '[]');
+            if (!reportsList4) return;
+            if (reports.length === 0) {
+                reportsList4.innerHTML = '<p class="text-sm text-slate-400 italic text-center py-4">Chưa có bài thu hoạch nào cho Module 4.</p>';
+                return;
+            }
+            reportsList4.innerHTML = reports.map(r => {
+                const date = new Date(r.timestamp);
+                const dateStr = `${date.getDate()}/${date.getMonth() + 1}`;
+                const actionsHtml = r.actions.map(a => `<li class="text-xs text-slate-600">• ${a}</li>`).join('');
+                return `
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm mb-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <h6 class="font-bold text-slate-800 text-sm">${r.title}</h6>
+                            <span class="text-[10px] text-slate-400">${dateStr}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-2 line-clamp-3">${r.summary}</p>
+                        <ul class="pl-4 mb-0">${actionsHtml}</ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Khởi tạo khi load trang
+        window.addEventListener('load', () => { displayReports4(); });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhiloMap - Module 1: Triết học là gì?</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-module1.svg">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C75B39",
+                        "primary-dark": "#9b3f2a",
+                        "background-light": "#fff7f2",
+                        "background-dark": "#1B1A17",
+                        "surface": "#fffaf7",
+                    },
+                    fontFamily: {
+                        "sans": ["Lexend", "sans-serif"],
+                        "serif": ["Lora", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'card': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Navigation hover effects */
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(48, 140, 232, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* Custom Horizontal Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #308ce8;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-800 font-sans min-h-screen flex flex-col overflow-x-hidden">
+    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="px-4 md:px-10 py-3 max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-3 text-slate-900 group cursor-pointer">
+                    <div
+                        class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg border border-primary/20">
+                        <span class="material-symbols-outlined">spa</span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold leading-tight tracking-tight transition-colors group-hover:text-primary font-sans">
+                        PhilosoLife</h2>
+                </a>
+                <nav class="hidden lg:flex items-center gap-6 pl-4">
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="index.html">Trang chủ</a>
+                    <a class="nav-link text-primary text-sm font-bold transition-colors relative pb-1 border-b-2 border-primary"
+                        href="index.html#overview">Modules</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="module5.html">Thực hành</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="#">Ôn Tập</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span
+                            class="material-symbols-outlined text-gray-400 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+                    </div>
+                    <input
+                        class="block w-64 md:w-72 pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-full text-sm text-slate-700 placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm hover:shadow-md hover:border-primary/30"
+                        placeholder="Tìm kiếm khái niệm..." type="text" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full">
+        <section class="max-w-7xl mx-auto px-4 md:px-10 py-12 md:py-16">
+            <div class="flex flex-col gap-6 mb-10">
+                <div class="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+                    <a href="index.html" class="hover:text-primary-dark transition-colors">Trang chủ</a>
+                    <span class="text-slate-300">/</span>
+                    <a href="index.html#overview" class="hover:text-primary-dark transition-colors">Tổng quan</a>
+                    <span class="text-slate-300">/</span>
+                    <span class="bg-primary/20 px-2 py-1 rounded text-xs">Module 1</span>
+                    <span>•</span>
+                    <span>Tổng quan</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 leading-tight max-w-4xl">
+                    Triết học là gì &amp; <br class="hidden md:block" />Vì sao giúp hiểu cuộc sống?
+                </h1>
+                <p class="text-lg text-slate-600 font-serif italic max-w-2xl">
+                    Khám phá nền tảng của tư duy nhân loại và cách nó soi sáng những góc khuất trong đời sống hiện đại
+                    của chúng ta.
+                </p>
+            </div>
+            <div
+                class="relative w-full aspect-video bg-slate-900 rounded-2xl shadow-card overflow-hidden group cursor-pointer ring-1 ring-slate-900/5">
+                <iframe
+                    class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-4/5 object-cover transition-all duration-500"
+                    style="filter:brightness(1.05);" src="https://www.youtube.com/embed/oe7L3FwTjgA" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+
+                </div>
+                <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-white">
+                    <span
+                        class="bg-black/50 backdrop-blur px-3 py-1 rounded text-xs font-medium mb-2 inline-block"></span>
+                    <h3 class="text-xl font-medium">Video dẫn nhập: Tại sao chúng ta cần Triết học?</h3>
+                </div>
+            </div>
+        </section>
+        <section class="w-full bg-gray-100 py-20 relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-white/50 to-transparent pointer-events-none">
+            </div>
+            <div class="max-w-7xl mx-auto px-4 md:px-10">
+                <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span
+                            class="text-primary font-bold text-sm uppercase tracking-widest mb-2 block">Storytelling</span>
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900">Bản giao hưởng tĩnh lặng
+                            của An</h2>
+                    </div>
+                    <p class="text-slate-500 max-w-md text-sm md:text-base">
+                        Hãy bắt đầu bằng một câu chuyện có thể bạn sẽ thấy quen thuộc. Đây không chỉ là chuyện của một
+                        cá nhân,
+                        mà là của một thế hệ.
+                    </p>
+                </div>
+                <div class="flex gap-6 overflow-x-auto pb-10 pt-4 px-1 custom-scrollbar snap-x snap-mandatory">
+                    <div
+                        class="snap-center shrink-0 w-[85vw] md:w-[400px] bg-white rounded-2xl p-8 shadow-soft border border-gray-100 flex flex-col relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="absolute top-0 right-0 p-8 opacity-10">
+                            <span class="material-symbols-outlined text-[120px]">apartment</span>
+                        </div>
+                        <div class="mb-6">
+                            <div
+                                class="size-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined">badge</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-serif text-slate-900 mb-2">Thành công rực rỡ</h3>
+                            <div class="h-1 w-12 bg-primary/20 rounded-full"></div>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            An, 30 tuổi, một kiến trúc sư lừng lẫy. Cô vừa thiết kế xong tòa tháp biểu tượng của thành
+                            phố.
+                            Tài khoản rủng rỉnh, căn hộ cá nhân như một tác phẩm nghệ thuật, và danh tiếng thì rực rỡ.
+                            Đứng trước gương sau buổi tiệc mừng, An bỗng thấy bản thân mình trong gương như một kẻ xa
+                            lạ.
+                        </p>
+                        <div
+                            class="mt-auto pt-6 border-t border-gray-50 flex items-center gap-3 text-sm text-slate-400">
+                            <span class="material-symbols-outlined text-lg">check_circle</span>
+                            <span>Mục tiêu hoàn thành</span>
+                        </div>
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85vw] md:w-[400px] bg-white rounded-2xl p-8 shadow-soft border border-gray-100 flex flex-col relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="absolute top-0 right-0 p-8 opacity-10">
+                            <span class="material-symbols-outlined text-[120px]">night_shelter</span>
+                        </div>
+                        <div class="mb-6">
+                            <div
+                                class="size-12 bg-indigo-50 text-indigo-500 rounded-xl flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined">sentiment_dissatisfied</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-serif text-slate-900 mb-2">Khoảng trống vô hình</h3>
+                            <div class="h-1 w-12 bg-indigo-200 rounded-full"></div>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Nghịch lý: Cô xây nhà cho hàng ngàn người, nhưng tâm hồn mình lại không có chỗ trú ngụ.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Sự tha hóa: An nhận ra mình chỉ là một "tập hợp các nhãn dán": Kiến trúc sư giỏi, tinh hoa
+                            giới tri thức. Nếu bóc hết các nhãn đó ra, bên dưới là con số 0.
+                        </p>
+                        <div
+                            class="mt-auto pt-6 border-t border-gray-50 flex items-center gap-3 text-sm text-slate-400">
+                            <span class="material-symbols-outlined text-lg">hourglass_empty</span>
+                            <span>Cảm giác mất kết nối</span>
+                        </div>
+                    </div>
+                    <div
+                        class="snap-center shrink-0 w-[85vw] md:w-[400px] bg-white rounded-2xl p-8 shadow-soft border border-primary/20 flex flex-col relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300 ring-2 ring-primary/5">
+                        <div class="absolute top-0 right-0 p-8 opacity-10">
+                            <span class="material-symbols-outlined text-[120px]">psychology_alt</span>
+                        </div>
+                        <div class="mb-6">
+                            <div
+                                class="size-12 bg-primary text-white rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-primary/30">
+                                <span class="material-symbols-outlined">quiz</span>
+                            </div>
+                            <h3 class="text-xl font-bold font-serif text-slate-900 mb-2">Câu hỏi hiện sinh</h3>
+                            <div class="h-1 w-12 bg-primary rounded-full"></div>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Tỉnh thức: Đêm đó, cô không lướt điện thoại. An hiểu rằng sự trống rỗng không phải là "lỗi
+                            hệ thống",
+                            mà là lời mời gọi của tự do. Cô không thiếu vật chất, cô thiếu một ý nghĩa tự thân – thứ mà
+                            không bản thiết kế nào vẽ sẵn cho cô được.
+                        </p>
+                        <div
+                            class="mt-auto pt-6 border-t border-gray-50 flex items-center gap-3 text-sm font-medium text-primary">
+                            <span>Điểm khởi đầu của Triết học</span>
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-8">
+                    <button
+                        class="group relative px-8 py-4 bg-white border border-primary/20 hover:border-primary text-slate-700 hover:text-primary rounded-full shadow-sm hover:shadow-md transition-all duration-300 flex items-center gap-3">
+                        <span class="font-medium">Bạn đã từng hỏi điều này chưa?</span>
+                        <span
+                            class="material-symbols-outlined group-hover:translate-x-1 transition-transform">help</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 md:px-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 mb-6">Triết học thực sự là gì?
+                    </h2>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Không phải là những cuốn sách dày cộp đầy bụi hay những cụm từ khó hiểu. Ở bản chất cốt lõi
+                        nhất, Triết học (Philosophy) bắt nguồn từ tiếng Hy Lạp <i>Philosophia</i> - nghĩa là <span
+                            class="text-primary font-semibold">"Tình yêu đối với sự thông thái"</span>.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 mb-20">
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100">
+                        <h3 class="text-xl font-serif font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">lightbulb</span>
+                            Là công cụ tư duy
+                        </h3>
+                        <p class="text-slate-600">Giúp chúng ta phân tích, đặt câu hỏi và tìm ra logic đằng sau những sự
+                            việc hỗn loạn hàng ngày.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100">
+                        <h3 class="text-xl font-serif font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">compass_calibration</span>
+                            Là la bàn định hướng
+                        </h3>
+                        <p class="text-slate-600">Giúp xác định hệ giá trị cá nhân để đưa ra những quyết định đúng đắn
+                            trong cuộc sống.</p>
+                    </div>
+                </div>
+                <div class="mb-10">
+                    <h3 class="text-2xl font-serif font-bold text-slate-900 mb-8 text-center">Phân biệt Triết học</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div
+                            class="bg-white p-6 rounded-xl shadow-soft border border-gray-100 hover:border-orange-200 transition-colors">
+                            <div class="text-orange-500 mb-4 bg-orange-50 w-fit p-3 rounded-lg">
+                                <span class="material-symbols-outlined">temple_buddhist</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">Vs. Tôn giáo</h4>
+                            <p class="text-sm text-slate-600">Tôn giáo thường dựa vào <strong>đức tin</strong> (Faith).
+                                Triết học dựa vào <strong>lý tính</strong> (Reason) và sự biện giải.</p>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-xl shadow-soft border border-gray-100 hover:border-blue-200 transition-colors">
+                            <div class="text-primary mb-4 bg-primary/10 w-fit p-3 rounded-lg">
+                                <span class="material-symbols-outlined">science</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">Vs. Khoa học</h4>
+                            <p class="text-sm text-slate-600">Khoa học hỏi <strong>"Như thế nào"</strong> (Cơ chế).
+                                Triết học hỏi <strong>"Tại sao"</strong> (Ý nghĩa &amp; Mục đích).</p>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-xl shadow-soft border border-gray-100 hover:border-teal-200 transition-colors">
+                            <div class="text-teal-500 mb-4 bg-teal-50 w-fit p-3 rounded-lg">
+                                <span class="material-symbols-outlined">psychology</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">Vs. Tâm lý học</h4>
+                            <p class="text-sm text-slate-600">Tâm lý học nghiên cứu <strong>hành vi &amp; tâm
+                                    trí</strong>. Triết học nghiên cứu <strong>bản chất của sự tồn tại</strong> và đạo
+                                đức.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-background-light py-16 border-t border-gray-200">
+            <div class="max-w-5xl mx-auto px-4 md:px-10 text-center">
+                <span class="text-slate-500 text-sm uppercase tracking-widest mb-4 block">Bước tiếp theo</span>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900 mb-8">Sẵn sàng để khám phá thế giới
+                    quan của bạn?</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <a href="module2.html"
+                        class="px-8 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg shadow-lg shadow-primary/30 transition-all font-medium flex items-center gap-2">
+                        <span>Bắt đầu bài học tiếp theo</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="https://tamlyhoctoipham.com/tai-sao-chung-ta-can-triet-hoc" target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-8 py-3 bg-white border border-gray-200 hover:border-gray-300 text-slate-700 rounded-lg transition-all font-medium">
+                        Xem tài liệu tham khảo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

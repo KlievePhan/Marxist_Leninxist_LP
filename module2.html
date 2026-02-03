@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PhiloMap - Module 2: Cuộc chiến Thế giới quan</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-module2.svg">
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C75B39",
+                        "primary-dark": "#9b3f2a",
+                        "background-light": "#fff7f2",
+                        "background-dark": "#1B1A17",
+                        "surface": "#fffaf7",
+                        "accent-gold": "#D97706",
+                        "accent-blue": "#C75B39",
+                        "accent-green": "#86B86B",
+                    },
+                    fontFamily: {
+                        "sans": ["Lexend", "sans-serif"],
+                        "serif": ["Lora", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'card': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+                        'gold': '0 10px 30px -10px rgba(245, 158, 11, 0.2)',
+                        'blue': '0 10px 30px -10px rgba(59, 130, 246, 0.2)',
+                        'green': '0 10px 30px -10px rgba(16, 185, 129, 0.2)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .card-expand-content {
+            display: none;
+        }
+
+
+
+        .toggle-checkbox:checked~.toggle-content {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+        }
+
+        /* Navigation hover effects */
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(48, 140, 232, 0.08);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-800 font-sans min-h-screen flex flex-col overflow-x-hidden">
+    <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="px-4 md:px-10 py-3 max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="index.html" class="flex items-center gap-3 text-slate-900 group cursor-pointer">
+                    <div
+                        class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg border border-primary/20">
+                        <span class="material-symbols-outlined">spa</span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold leading-tight tracking-tight transition-colors group-hover:text-primary font-sans">
+                        PhilosoLife</h2>
+                </a>
+                <nav class="hidden lg:flex items-center gap-6 pl-4">
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="index.html">Trang chủ</a>
+                    <a class="nav-link text-primary text-sm font-bold transition-colors relative pb-1 border-b-2 border-primary"
+                        href="index.html#overview">Modules</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="module5.html">Thực hành</a>
+                    <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                        href="#">Ôn Tập</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full">
+        <section class="max-w-7xl mx-auto px-4 md:px-10 py-12 md:py-16">
+            <div class="flex flex-col gap-6 mb-10">
+                <div class="flex items-center gap-2 text-primary text-sm font-bold uppercase tracking-wider">
+                    <a href="index.html" class="hover:text-primary-dark transition-colors">Trang chủ</a>
+                    <span class="text-slate-300">/</span>
+                    <a href="index.html#overview" class="hover:text-primary-dark transition-colors">Tổng quan</a>
+                    <span class="text-slate-300">/</span>
+                    <span class="bg-primary/20 px-2 py-1 rounded text-xs">Module 2</span>
+                    <span>•</span>
+                    <span>Thế giới quan</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 leading-tight max-w-4xl">
+                    Cuộc chiến của các thế giới quan
+                </h1>
+                <p class="text-lg text-slate-600 font-serif italic max-w-2xl">
+                    Tại sao chúng ta nhìn thế giới theo những cách khác nhau? Và làm thế nào để hiểu rõ hơn về cách vận
+                    hành của tư duy thông qua các quy luật biện chứng?
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div class="order-2 md:order-1 space-y-6">
+                    <h3 class="text-2xl font-serif font-bold text-slate-900">Thế giới quan là gì?</h3>
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        Hãy tưởng tượng bạn đang đeo một chiếc kính màu. Mọi thứ bạn nhìn thấy đều bị nhuộm màu bởi lăng
+                        kính đó. Thế giới quan (Worldview) chính là chiếc kính đó - tập hợp những niềm tin, giá trị và
+                        giả định cốt lõi mà qua đó bạn diễn giải thực tại.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        Nó không chỉ là những gì bạn tin, mà là <i>cách bạn tư duy</i>. Module này sẽ giúp bạn tháo
+                        chiếc kính xuống, kiểm tra nó, và quyết định xem liệu bạn có muốn thay đổi màu sắc của nó hay
+                        không.
+                    </p>
+                </div>
+                <div
+                    class="order-1 md:order-2 relative w-full aspect-video bg-slate-900 rounded-2xl shadow-card overflow-hidden group">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/qw_U8Hb_aK4"
+                        title="Khái quát về Triết Học Mác-Lê Nin Và Phép Biện Chứng Duy Vật" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+        <section class="w-full bg-slate-50 py-20 relative border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 md:px-10">
+                <div class="text-center mb-16">
+                    <span class="text-primary font-bold text-sm uppercase tracking-widest mb-2 block">Interactive
+                        Map</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900">Bản đồ Thế giới quan</h2>
+                    <p class="text-slate-500 max-w-xl mx-auto mt-4">
+                        Ba trụ cột tư tưởng lớn định hình lịch sử nhận thức nhân loại. Hãy chọn từng thẻ để khám phá sâu
+                        hơn.
+                    </p>
+                </div>
+                <div class="grid lg:grid-cols-3 gap-8 items-start">
+                    <div
+                        class="relative bg-white rounded-2xl p-8 shadow-soft hover:shadow-gold hover:-translate-y-2 transition-all duration-300 border-t-4 border-accent-gold group cursor-pointer h-fit">
+                        <label class="absolute inset-0 z-10 cursor-pointer" for="toggle-idealism"></label>
+                        <input class="toggle-checkbox hidden" id="toggle-idealism" type="checkbox" />
+                        <div class="flex items-center gap-4 mb-4">
+                            <div
+                                class="size-12 rounded-xl bg-orange-50 flex items-center justify-center text-accent-gold">
+                                <span class="material-symbols-outlined text-2xl">wb_sunny</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 font-serif">Duy tâm</h3>
+                                <span
+                                    class="text-xs font-semibold text-accent-gold uppercase tracking-wide">Idealism</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">
+                            Ý thức là cái có trước, vật chất là cái có sau. Thế giới vật chất chỉ là sự phản ánh của
+                            tinh thần hoặc ý niệm tuyệt đối.
+                        </p>
+                        <div
+                            class="flex items-center text-accent-gold text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            <span>Khám phá chi tiết</span>
+                            <span class="material-symbols-outlined ml-1 text-lg">expand_more</span>
+                        </div>
+                        <div
+                            class="toggle-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-dashed border-orange-100 -mx-2 px-2">
+                            <div class="space-y-4 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-gold"></span> Đặc điểm
+                                    </h4>
+                                    <ul class="pl-4 list-disc marker:text-gray-300 space-y-1 text-slate-600">
+                                        <li>Tin vào thế giới tâm linh/siêu hình.</li>
+                                        <li>Coi trọng trực giác và niềm tin nội tâm.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-gold"></span> Đại diện
+                                    </h4>
+                                    <p class="pl-4 text-slate-600">Plato, Hegel, George Berkeley.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-gold"></span> Ví dụ
+                                    </h4>
+                                    <p class="pl-4 italic text-slate-500">"Số mệnh đã an bài", "Luật hấp dẫn".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="relative bg-white rounded-2xl p-8 shadow-soft hover:shadow-primary/30 hover:-translate-y-2 transition-all duration-300 border-t-4 border-accent-blue group cursor-pointer h-fit">
+                        <label class="absolute inset-0 z-10 cursor-pointer" for="toggle-science"></label>
+                        <input class="toggle-checkbox hidden" id="toggle-science" type="checkbox" />
+                        <div class="flex items-center gap-4 mb-4">
+                            <div
+                                class="size-12 rounded-xl bg-primary/10 flex items-center justify-center text-accent-blue">
+                                <span class="material-symbols-outlined text-2xl">science</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 font-serif">Khoa học</h3>
+                                <span class="text-xs font-semibold text-accent-blue uppercase tracking-wide">Scientific
+                                    Materialism</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">
+                            Chỉ tin vào những gì có thể đo lường, quan sát và kiểm chứng. Vật chất vận động theo các quy
+                            luật cơ học.
+                        </p>
+                        <div
+                            class="flex items-center text-accent-blue text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            <span>Khám phá chi tiết</span>
+                            <span class="material-symbols-outlined ml-1 text-lg">expand_more</span>
+                        </div>
+                        <div
+                            class="toggle-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-dashed border-blue-100 -mx-2 px-2">
+                            <div class="space-y-4 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-blue"></span> Đặc điểm
+                                    </h4>
+                                    <ul class="pl-4 list-disc marker:text-gray-300 space-y-1 text-slate-600">
+                                        <li>Dựa trên thực nghiệm và bằng chứng.</li>
+                                        <li>Khách quan, loại bỏ yếu tố cảm xúc.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-blue"></span> Đại diện
+                                    </h4>
+                                    <p class="pl-4 text-slate-600">Newton, Bacon, Thế giới quan cơ học.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-blue"></span> Ví dụ
+                                    </h4>
+                                    <p class="pl-4 italic text-slate-500">"Nước sôi ở 100 độ C", "Gen quy định tính
+                                        cách".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="relative bg-white rounded-2xl p-8 shadow-soft hover:shadow-green hover:-translate-y-2 transition-all duration-300 border-t-4 border-accent-green group cursor-pointer h-fit ring-2 ring-accent-green/10">
+                        <label class="absolute inset-0 z-10 cursor-pointer" for="toggle-dialectic"></label>
+                        <input class="toggle-checkbox hidden" id="toggle-dialectic" type="checkbox" />
+                        <div class="absolute top-4 right-4 text-accent-green opacity-20">
+                            <span class="material-symbols-outlined text-4xl">change_circle</span>
+                        </div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div
+                                class="size-12 rounded-xl bg-green-50 flex items-center justify-center text-accent-green shadow-sm">
+                                <span class="material-symbols-outlined text-2xl">psychology</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 font-serif">Duy vật Biện chứng</h3>
+                                <span
+                                    class="text-xs font-semibold text-accent-green uppercase tracking-wide">Dialectical
+                                    Materialism</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">
+                            Sự kết hợp: Vật chất quyết định ý thức, nhưng ý thức tác động lại vật chất. Mọi sự vật luôn
+                            vận động và biến đổi không ngừng.
+                        </p>
+                        <div
+                            class="flex items-center text-accent-green text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            <span>Khám phá chi tiết</span>
+                            <span class="material-symbols-outlined ml-1 text-lg">expand_more</span>
+                        </div>
+                        <div
+                            class="toggle-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out border-t border-dashed border-green-100 -mx-2 px-2">
+                            <div class="space-y-4 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-green"></span> Đặc điểm
+                                    </h4>
+                                    <ul class="pl-4 list-disc marker:text-gray-300 space-y-1 text-slate-600">
+                                        <li>Nhìn sự vật trong mối liên hệ phổ biến.</li>
+                                        <li>Chấp nhận mâu thuẫn là nguồn gốc phát triển.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-green"></span> Đại diện
+                                    </h4>
+                                    <p class="pl-4 text-slate-600">Karl Marx, Engels.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                                        <span class="size-1.5 rounded-full bg-accent-green"></span> Ví dụ
+                                    </h4>
+                                    <p class="pl-4 italic text-slate-500">"Thất bại là mẹ thành công", "Lượng đổi chất
+                                        đổi".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 md:px-10">
+                <h2 class="text-3xl font-serif font-bold text-slate-900 mb-12 text-center">Ba định luật Biện chứng</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div
+                        class="group relative bg-gray-50 rounded-xl p-8 overflow-hidden hover:bg-slate-900 transition-colors duration-500">
+                        <div
+                            class="absolute -right-6 -top-6 text-gray-200 group-hover:text-slate-800 transition-colors duration-500">
+                            <span class="material-symbols-outlined text-[100px] opacity-20">contrast</span>
+                        </div>
+                        <h3
+                            class="text-xl font-bold font-serif text-slate-900 group-hover:text-white mb-3 relative z-10 transition-colors duration-500">
+                            Quy luật Mâu thuẫn
+                        </h3>
+                        <p
+                            class="text-slate-600 text-sm group-hover:text-slate-300 relative z-10 transition-colors duration-500 leading-relaxed">
+                            Mọi sự vật đều chứa đựng hai mặt đối lập thống nhất và đấu tranh với nhau. Đó chính là nguồn
+                            gốc của mọi sự phát triển.
+                        </p>
+                        <div
+                            class="mt-6 flex items-center gap-2 text-xs font-bold text-slate-400 group-hover:text-primary transition-colors duration-500 uppercase tracking-widest">
+                            <span>Unity of opposites</span>
+                        </div>
+                    </div>
+                    <div
+                        class="group relative bg-gray-50 rounded-xl p-8 overflow-hidden hover:bg-slate-900 transition-colors duration-500">
+                        <div
+                            class="absolute -right-6 -top-6 text-gray-200 group-hover:text-slate-800 transition-colors duration-500">
+                            <span class="material-symbols-outlined text-[100px] opacity-20">water_drop</span>
+                        </div>
+                        <h3
+                            class="text-xl font-bold font-serif text-slate-900 group-hover:text-white mb-3 relative z-10 transition-colors duration-500">
+                            Lượng - Chất
+                        </h3>
+                        <p
+                            class="text-slate-600 text-sm group-hover:text-slate-300 relative z-10 transition-colors duration-500 leading-relaxed">
+                            Sự tích lũy dần dần về lượng sẽ dẫn đến sự thay đổi đột ngột về chất. Nước nóng dần (lượng)
+                            đến 100 độ sẽ hóa hơi (chất).
+                        </p>
+                        <div
+                            class="mt-6 flex items-center gap-2 text-xs font-bold text-slate-400 group-hover:text-primary transition-colors duration-500 uppercase tracking-widest">
+                            <span>Quantity to Quality</span>
+                        </div>
+                    </div>
+                    <div
+                        class="group relative bg-gray-50 rounded-xl p-8 overflow-hidden hover:bg-slate-900 transition-colors duration-500">
+                        <div
+                            class="absolute -right-6 -top-6 text-gray-200 group-hover:text-slate-800 transition-colors duration-500">
+                            <span class="material-symbols-outlined text-[100px] opacity-20">autorenew</span>
+                        </div>
+                        <h3
+                            class="text-xl font-bold font-serif text-slate-900 group-hover:text-white mb-3 relative z-10 transition-colors duration-500">
+                            Phủ định của phủ định
+                        </h3>
+                        <p
+                            class="text-slate-600 text-sm group-hover:text-slate-300 relative z-10 transition-colors duration-500 leading-relaxed">
+                            Cái mới ra đời phủ định cái cũ, nhưng kế thừa những hạt nhân hợp lý. Sự phát triển diễn ra
+                            theo đường xoắn ốc đi lên.
+                        </p>
+                        <div
+                            class="mt-6 flex items-center gap-2 text-xs font-bold text-slate-400 group-hover:text-primary transition-colors duration-500 uppercase tracking-widest">
+                            <span>Negation of negation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="text-center mt-12">
+            <button id="add-entry-btn"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-full hover:bg-primary transition-all shadow-lg">
+                <span class="material-symbols-outlined">edit_note</span>
+                <span>Ghi chép phản tư hôm nay</span>
+            </button>
+        </div>
+
+        <div id="diary-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl animate-in zoom-in duration-300">
+                <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="text-xl font-serif font-bold text-slate-900">Lăng kính Biện chứng</h3>
+                    <button onclick="closeModal()" class="material-symbols-outlined text-slate-400">close</button>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-widest mb-2">Sự
+                            kiện/Mâu thuẫn quan sát được</label>
+                        <input id="modal-title" type="text" placeholder="Ví dụ: Một xung đột tại nơi làm việc..."
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-primary outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-primary uppercase tracking-widest mb-2">Phân tích
+                            theo quy luật (Lượng-Chất/Mâu thuẫn)</label>
+                        <textarea id="modal-content" rows="4"
+                            placeholder="Bạn thấy hai mặt đối lập nào đang đấu tranh?..."
+                            class="w-full px-4 py-3 rounded-xl border border-gray-100 focus:ring-primary outline-none resize-none"></textarea>
+                    </div>
+                </div>
+                <div class="p-6 bg-gray-50 flex gap-3 rounded-b-3xl">
+                    <button onclick="closeModal()"
+                        class="flex-1 py-3 text-slate-600 font-medium hover:bg-gray-100 rounded-xl">Hủy</button>
+                    <button onclick="saveEntry()"
+                        class="flex-1 py-3 bg-primary text-white font-medium rounded-xl shadow-primary/30">Lưu vào bộ
+                        nhớ</button>
+                </div>
+            </div>
+        </div>
+        <section class="py-20 bg-slate-50 border-t border-gray-200">
+            <div class="max-w-4xl mx-auto px-4">
+                <h2 class="text-2xl font-serif font-bold text-center mb-10">Thực hành tháo bỏ "Lăng kính"</h2>
+                <div class="space-y-4" id="challenge-container">
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-100 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="size-10 rounded-full bg-orange-50 text-accent-gold flex items-center justify-center">
+                                <span class="material-symbols-outlined">swap_horiz</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Đảo ngược lăng kính</h4>
+                                <p class="text-xs text-slate-500">Phản biện lại chính niềm tin của mình (Duy tâm vs Duy
+                                    vật).</p>
+                            </div>
+                        </div>
+                        <input type="checkbox"
+                            class="size-6 rounded-full border-gray-200 text-primary focus:ring-primary">
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="size-10 rounded-full bg-green-50 text-accent-green flex items-center justify-center">
+                                <span class="material-symbols-outlined">trending_up</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Tích Lượng - Đổi Chất</h4>
+                                <p class="text-xs text-slate-500">Làm 1 việc nhỏ 30 lần để thấy sự chuyển hóa về chất.
+                                </p>
+                            </div>
+                        </div>
+                        <input type="checkbox"
+                            class="size-6 rounded-full border-gray-200 text-primary focus:ring-primary">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-background-light py-16 border-t border-gray-200">
+            <div class="max-w-4xl mx-auto px-4 md:px-10 text-center">
+                <div class="inline-flex items-center justify-center p-3 bg-white rounded-full shadow-soft mb-8">
+                    <div class="h-2 w-2 bg-slate-300 rounded-full mr-2"></div>
+                    <div class="h-2 w-2 bg-primary rounded-full mr-2"></div>
+                    <div class="h-2 w-2 bg-slate-300 rounded-full"></div>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900 mb-8">Áp dụng tư duy biện chứng vào
+                    cuộc sống?</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <a href="module3.html"
+                        class="px-8 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg shadow-lg shadow-primary/30 transition-all font-medium flex items-center gap-2 inline-flex justify-center"
+                        role="button">
+                        <span>Tiếp theo: Giải mã đời sống</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<script>
+    const modal = document.getElementById('diary-modal');
+    const addBtn = document.getElementById('add-entry-btn');
+
+    addBtn.onclick = () => modal.classList.replace('hidden', 'flex');
+    function closeModal() {
+        modal.classList.replace('flex', 'hidden');
+        document.getElementById('modal-title').value = '';
+        document.getElementById('modal-content').value = '';
+    }
+
+    function saveEntry() {
+        const title = document.getElementById('modal-title').value;
+        const content = document.getElementById('modal-content').value;
+        if (!title || !content) return alert("Hãy điền nội dung phản tư!");
+
+        const entries = JSON.parse(localStorage.getItem('philoEntriesMod2') || '[]');
+        entries.unshift({ title, content, date: new Date().toLocaleDateString('vi-VN') });
+        localStorage.setItem('philoEntriesMod2', JSON.stringify(entries.slice(0, 3)));
+
+        alert("Đã lưu vào lăng kính cá nhân của bạn!");
+        closeModal();
+    }
+</script>
+
+</html>

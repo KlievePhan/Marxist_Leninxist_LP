@@ -1,0 +1,61 @@
+<!-- 
+    PhiloMap Header Component (Updated with hover effects and underline)
+    Copy this header into your HTML files, replacing the existing header.
+    
+    IMPORTANT: Add this CSS to your <style> section for hover effects:
+    
+    .nav-link {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+    }
+    .nav-link:hover {
+        background-color: rgba(48, 140, 232, 0.08);
+        transform: translateY(-1px);
+    }
+    
+    Usage: 
+    1. Copy the <header>...</header> block below
+    2. Paste it into your HTML file after <body>
+    3. Change active page: use "text-primary font-bold border-primary" for active link
+       and "text-slate-600 font-medium border-transparent" for inactive links
+-->
+
+<header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+    <div class="px-4 md:px-10 py-3 max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <a href="index.html" class="flex items-center gap-3 text-slate-900 group cursor-pointer">
+                <div
+                    class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg border border-primary/20">
+                    <span class="material-symbols-outlined">spa</span>
+                </div>
+                <h2
+                    class="text-lg font-bold leading-tight tracking-tight transition-colors group-hover:text-primary font-sans">
+                    PhilosoLife</h2>
+            </a>
+            <nav class="hidden lg:flex items-center gap-6 pl-4">
+                <!-- Active: text-primary font-bold border-primary | Inactive: text-slate-600 font-medium border-transparent -->
+                <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                    href="index.html">Trang chủ</a>
+                <a class="nav-link text-primary text-sm font-bold hover:text-primary transition-colors relative pb-1 border-b-2 border-primary"
+                    href="index.html#overview">Modules</a>
+                <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                    href="module5.html">Thực hành</a>
+                <a class="nav-link text-slate-600 text-sm font-medium hover:text-primary transition-colors relative pb-1 border-b-2 border-transparent"
+                    href="quiz.html">Ôn Tập</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <span
+                        class="material-symbols-outlined text-gray-400 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+                </div>
+                <input
+                    class="block w-64 md:w-72 pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-full text-sm text-slate-700 placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm hover:shadow-md hover:border-primary/30"
+                    placeholder="Tìm kiếm khái niệm..." type="text" />
+            </div>
+        </div>
+    </div>
+</header>
